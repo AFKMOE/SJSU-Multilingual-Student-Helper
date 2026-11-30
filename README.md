@@ -1,6 +1,8 @@
 # SJSU-Multilingual-Student-Helper
 **BUS4 110A – AI for Social Good Project**
+
 **Group 6:** Muhammad Muneeb Khan, Matthew Chan, Herambh Kumar, Ryan Lee, Tanay Mahesh, Sebastian Oviedo
+
 **Sustainable Development Goal:** SDG 10 – Reduced Inequalities
 
 ## 1. Problem
