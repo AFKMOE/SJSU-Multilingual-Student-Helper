@@ -1,137 +1,103 @@
-# SJSU-Multilingual-Student-Helper
-**BUS4 110A – AI for Social Good Project**
+# SJSU Multilingual Student Helper
 
-**Group 6:** Muhammad Muneeb Khan, Matthew Chan, Herambh Kumar, Ryan Lee, Tanay Mahesh, Sebastian Oviedo
+**BUS4 110A | AI for Social Good | Group 6**  
 
-**Sustainable Development Goal:** SDG 10 – Reduced Inequalities
+**UN Sustainable Development Goal 10: Reduced Inequalities**
+
+**Team members:** Muhammad Muneeb Khan, Matthew Chan, Herambh Kumar, Ryan Lee, Tanay Mahesh, and Sebastian Oviedo
 
 ## 1. Problem
 
-San José State University has students from many different backgrounds, including international students and students who experience language barriers. Some students may struggle to understand where to find academic advising, tutoring, financial aid information, or other campus services.
+SJSU offers many student services, but finding the right office can be confusing, especially for new international students or students who are more comfortable asking questions in a language other than English. Students may need help with academic advising, tutoring, financial aid, or class registration without knowing where to start.
 
-For example, imagine a new international student who needs help finding an academic advisor but does not know which office to contact. Language differences and unfamiliarity with university services can make this process more difficult.
+**Example student:** A fictional international student asks in Spanish where to find math tutoring at SJSU. The student needs a clear answer and may also need a follow-up question about which math class they are taking.
 
-Our goal is to create a multilingual AI assistant that helps students ask questions in their preferred language and receive understandable guidance.
+**Our goal:** Explore whether a multilingual AI assistant can make it easier to ask for help and understand the next step.
 
-**Simpler Alternative:** SJSU could provide translated FAQ pages covering common student questions. However, FAQs cannot easily respond to individual situations or ask follow-up questions. Our AI prototype explores whether conversational responses could provide more personalized guidance.
+**Simpler alternative:** SJSU could offer translated FAQ pages. Those would be easier to maintain and less likely to invent an answer, but they cannot respond to each student's specific question or ask clarifying questions. Our prototype tests whether a conversational assistant adds value, while recognizing that AI responses need review.
 
 ## 2. AI Capability
 
-Our prototype uses the **Google Gemini API** to generate responses to fictional student questions.
+We used the **Google Gemini API** in a **Google Colab** notebook. A student question and a set of instructions are sent to Gemini, which returns a draft reply.
 
-Gemini can understand questions written in different languages and generate helpful responses in those languages.
+Our instructions ask Gemini to:
 
-We used instructions that encourage the AI to:
+- Reply in the student's language or stated preferred language.
+- Keep responses friendly, clear, and around 80 words or fewer.
+- Ask a clarifying question when more details are needed.
+- Avoid making up SJSU policies, deadlines, or approvals.
+- Explain uncertainty and recommend official SJSU resources when details cannot be verified.
 
-- Respond in the student's preferred language.
-- Keep answers friendly and concise.
-- Avoid inventing university policies or information.
-- Ask clarifying questions when needed.
-- Acknowledge uncertainty and direct students to official resources when information cannot be verified.
-
-We chose this capability because multilingual communication and natural-language understanding directly address our project's problem.
+We chose Gemini because it can understand and generate natural-language responses across multiple languages. It **does not** have a live connection to SJSU student records or verified university policy databases in this prototype.
 
 ## 3. Workflow
 
-Our prototype follows this process:
+**Student question → Gemini API → AI draft → Automated checks → Simulated staff review**
 
-**Student Question → Gemini API → AI Draft → Automated Validation → Simulated Staff Review**
+### Step 1: Generate an AI draft
 
-**Step 1: Student Question**
+A fictional student submits a question. Our Colab code passes the question and system instructions to Gemini using the project's API helper functions, then displays the response.
 
-A fictional student submits a question about an SJSU service, such as academic advising, financial aid, or course registration.
+In the first test, a new international student asked how to find an academic advisor. Gemini asked for the student's major or college before offering more specific guidance.
 
-**Step 2: Gemini Generates a Response**
+<img src="first-ai-test.png" alt="First academic advising question and Gemini response" width="700">
 
-The question and system instructions are sent to Gemini through an API request. Gemini returns a draft response.
+### Step 2: Test multilingual responses
 
-### First AI Test
-![First AI Test](first-ai-test.png)
+We first compared an English-only response to a Spanish-language tutoring question with a response generated using multilingual instructions. The multilingual version answered in Spanish.
 
-**Step 3: Multilingual Testing**
+<img src="english-vs-spanish.png" alt="English-only and multilingual responses to a Spanish tutoring question" width="700">
 
-We prepared 15 fictional student questions across English, Spanish, and Vietnamese. We ran three sample questions through our main testing and validation workflow, one in each language.
+We also prepared **15 fictional questions**: five in English, five in Spanish, and five in Vietnamese. We ran **one question from each language** through the main testing loop, giving us three executed sample responses. The examples involved an internship/CPT question, financial aid, and class registration.
 
-### Multilingual Testing
-![English vs Spanish](english-vs-spanish.png)
+<img src="three-language-test.png" alt="Executed student questions and AI responses in English, Spanish, and Vietnamese" width="700">
 
-![Three Language Test](three-language-test.png)
-**Step 4: Automated Validation**
+### Step 3: Check the drafts and prepare a review queue
 
-Our Python code checks whether a draft is empty or exceeds the 80-word limit. These checks do not establish whether the information is accurate.
+Our Python validation checks whether each AI response is blank or longer than **80 words**. The results are saved in `staff_review.csv` for a **simulated** campus-staff review process.
 
-**Step 5: Staff Review**
+In the latest captured run, the three tested responses passed those automated checks and were labeled **Pending Staff Review**. Passing these checks is **not** the same as being factually correct or approved by a real staff member.
 
-The prototype exports responses and validation results into `staff_review.csv` to demonstrate a possible review process. In a real system, campus staff would need to verify the responses before sending them to students.
-
-**Workflow Screenshots:** We will include screenshots from our executed Colab notebook showing the student questions, AI-generated responses, and validation results.
-### Automated Validation and Staff Review
-![Staff Review](staff-review.png)
+<img src="staff-review.png" alt="Validation output with word counts and pending staff-review statuses" width="700">
 
 ## 4. Edge Case Test
 
-### Original vs. Revised AI Response
-![Edge Case Test](edge-case-test.png)
+We tested more difficult questions to see whether Gemini might provide unverified guidance about university rules.
 
+**Selected test:** An international student asked how SJSU would evaluate coursework from a university with a different grading system and academic calendar, and whether a professor could personally review a syllabus for course equivalency.
 
-We tested challenging student questions to identify situations where AI-generated guidance could be misleading.
+**Risk:** A confident but unsupported answer about transfer credits or course equivalency could cause a student to make an incorrect academic decision.
 
-One test involved an international student asking about a transcript evaluation and an admissions deadline while waiting for WES processing.
+**What we changed:** We revised the instructions to emphasize uncertainty, avoid assuming university policies or approvals, and refer the student to official SJSU resources or the appropriate office.
 
-This was an important edge case because incorrect information about university deadlines could affect a student's admission.
+**What happened:** The revised response more clearly directed the student to official sources rather than attempting to decide credit equivalency. It was still a general AI draft, not verified academic advice. The test showed why staff review remains important.
 
-We compared responses generated using our original instructions with responses generated using revised instructions.
+<img src="edge-case-test.png" alt="Selected transfer-credit edge case with original and revised Gemini responses" width="700">
 
-Our revised prompt emphasized that Gemini should:
-
-- Clearly acknowledge uncertainty when official information cannot be verified.
-- Avoid promising extensions or approvals.
-- Recommend checking official SJSU resources or contacting the appropriate university office.
-
-The retest demonstrated how more explicit instructions could help make uncertainty clearer. However, the response would still require human verification.
+[View the edge-case screenshot at full size](edge-case-test.png)
 
 ## 5. Oversight and Tradeoff
 
-**Human Oversight**
+**Human oversight:** In a real deployment, designated SJSU staff would review drafts before students receive them, especially for sensitive topics such as immigration requirements, financial aid, academic standing, and deadlines. A blank or overlong response is flagged by the prototype's automated checks, but staff would also need to verify factual accuracy and policy details. **No actual staff approval or student delivery occurs in this demonstration.**
 
-Our system is designed to generate drafts rather than make final decisions for students.
+**Benefits:** A multilingual assistant could help students express questions in their preferred language and give staff a starting draft for common requests.
 
-Automated checks can identify missing or overly long responses, but they cannot guarantee that the information is correct. Campus personnel would need to review important details, particularly questions involving immigration rules, financial aid eligibility, academic policies, and deadlines.
-
-Our prototype simulates this review workflow; it does not send messages to actual SJSU staff or students.
-
-**Tradeoffs**
-
-AI could help students communicate in multiple languages and reduce the effort needed to draft routine responses.
-
-However, AI can make mistakes, provide outdated information, or misunderstand student questions. Human review also requires staff time, which could reduce some of the efficiency benefits.
-
-Our prototype does not connect to official SJSU databases or verified university policy documents.
+**Tradeoffs:** AI may hallucinate, misunderstand a question, or give outdated guidance. Staff review takes time and may reduce any speed advantage. A simpler translated FAQ could be more reliable for fixed, frequently asked questions.
 
 ## 6. Results and Limitations
 
-Our initial tests showed that Gemini could generate responses in English, Spanish, and Vietnamese. The three tested drafts passed our automated checks for missing text and the 80-word limit.
+The prototype generated responses for our three sampled languages: **English, Spanish, and Vietnamese**. The most recent three validation outputs met the empty-response and 80-word checks. We also tested difficult questions and revised the prompt to better handle uncertainty.
 
-We also observed that revised instructions could encourage clearer acknowledgment of uncertainty in difficult situations.
-
-However, further testing would be needed to evaluate accuracy, language consistency, accessibility, and safety across more student scenarios.
+However, this is a **classroom prototype**, not a functioning SJSU website or student-support service. The questions are fictional, the staff review is simulated, and the assistant has no verified SJSU policy database. Only three of the 15 prepared questions went through the main testing and CSV-review workflow. Automated word-count checks do not measure factual correctness, safety, or translation quality.
 
 ## 7. Future Improvements
 
-A complete version of this project could include:
+Before this could be used by actual students, we would need to connect it to verified SJSU resources, test more questions and languages, check accuracy and accessibility, build a student-facing interface, and establish a real staff-review process.
 
-- A website where students can submit questions.
-- Access to verified and regularly updated SJSU information.
-- Support for additional languages.
-- Stronger accuracy and safety checks.
-- A real review system for university staff.
+## Project Files and Reproducing the Prototype
 
-## 8. Project Files
+The repository contains the Colab notebook (`.ipynb`), screenshots of executed results, and the group presentation when added.
 
-The repository will include our Google Colab prototype notebook, sample execution results, screenshots, and final presentation slides.
+To reproduce the tests, open the notebook in Google Colab, provide your **own** Gemini API key through Colab Secrets as `GEMINI_API_KEY`, and run the cells in order. Generated responses may vary between runs.
 
-All student questions used in the prototype are fictional. No personal student records or API keys are intended to be included.
-
-## Conclusion
-
-Our project demonstrates how generative AI could help make campus services more accessible to students who face language barriers. Although our prototype is not ready for real-world deployment, it provides an initial example of how multilingual AI assistance and human oversight could work together.
+**Do not commit an API key or real student information to GitHub.**
