@@ -33,6 +33,17 @@ We chose this capability because multilingual communication and natural-language
 
 ## 3. Workflow
 
+### First AI Test
+![First AI Test](first-ai-test.png)
+
+### Multilingual Testing
+![English vs Spanish](english-vs-spanish.png)
+
+![Three Language Test](three-language-test.png)
+
+### Automated Validation and Staff Review
+![Staff Review](staff-review.png)
+
 Our prototype follows this process:
 
 **Student Question → Gemini API → AI Draft → Automated Validation → Simulated Staff Review**
@@ -60,6 +71,10 @@ The prototype exports responses and validation results into `staff_review.csv` t
 **Workflow Screenshots:** We will include screenshots from our executed Colab notebook showing the student questions, AI-generated responses, and validation results.
 
 ## 4. Edge Case Test
+
+### Original vs. Revised AI Response
+![Edge Case Test](edge-case-test.png)
+
 
 We tested challenging student questions to identify situations where AI-generated guidance could be misleading.
 
