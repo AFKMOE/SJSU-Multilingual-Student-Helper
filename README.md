@@ -33,17 +33,6 @@ We chose this capability because multilingual communication and natural-language
 
 ## 3. Workflow
 
-### First AI Test
-![First AI Test](first-ai-test.png)
-
-### Multilingual Testing
-![English vs Spanish](english-vs-spanish.png)
-
-![Three Language Test](three-language-test.png)
-
-### Automated Validation and Staff Review
-![Staff Review](staff-review.png)
-
 Our prototype follows this process:
 
 **Student Question → Gemini API → AI Draft → Automated Validation → Simulated Staff Review**
@@ -56,10 +45,17 @@ A fictional student submits a question about an SJSU service, such as academic a
 
 The question and system instructions are sent to Gemini through an API request. Gemini returns a draft response.
 
+### First AI Test
+![First AI Test](first-ai-test.png)
+
 **Step 3: Multilingual Testing**
 
 We prepared 15 fictional student questions across English, Spanish, and Vietnamese. We ran three sample questions through our main testing and validation workflow, one in each language.
 
+### Multilingual Testing
+![English vs Spanish](english-vs-spanish.png)
+
+![Three Language Test](three-language-test.png)
 **Step 4: Automated Validation**
 
 Our Python code checks whether a draft is empty or exceeds the 80-word limit. These checks do not establish whether the information is accurate.
@@ -69,6 +65,8 @@ Our Python code checks whether a draft is empty or exceeds the 80-word limit. Th
 The prototype exports responses and validation results into `staff_review.csv` to demonstrate a possible review process. In a real system, campus staff would need to verify the responses before sending them to students.
 
 **Workflow Screenshots:** We will include screenshots from our executed Colab notebook showing the student questions, AI-generated responses, and validation results.
+### Automated Validation and Staff Review
+![Staff Review](staff-review.png)
 
 ## 4. Edge Case Test
 
